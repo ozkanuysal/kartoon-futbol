@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Kartoon Yayin — giriş dönüşü</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<h1>Kartoon Yayin — giriş dönüşü</h1>
+<p>Bu sayfa, Kartoon Yayin aracının platform girişinden sonra döndüğü sayfadır. Sayfa hiçbir şey kaydetmez ve hiçbir yere göndermez.</p>
+<p>Adres çubuğundaki adresin tamamını kopyalayıp aracın dönüş alanına yapıştırın. Kod birkaç dakika içinde geçersiz olur.</p>
+<p><button id="kopyala" type="button">Adresi kopyala</button> <span id="durum"></span></p>
+<p lang="en">This is the sign-in return page of the Kartoon Yayin tool. It stores and sends nothing. Copy the full address from the address bar into the tool.</p>
+<p><a href="./">Kartoon Futbol</a> · <a href="gizlilik.html">Gizlilik / Privacy</a> · <a href="kosullar.html">Koşullar / Terms</a></p>
+<script>
+document.getElementById("kopyala").onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); document.getElementById("durum").textContent = "Kopyalandı."; }
+  catch { document.getElementById("durum").textContent = "Kopyalanamadı; adres çubuğundan elle kopyalayın."; }
+};
+</script>
+</body>
+</html>
